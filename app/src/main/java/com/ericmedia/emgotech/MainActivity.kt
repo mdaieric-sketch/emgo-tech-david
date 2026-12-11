@@ -20,6 +20,8 @@ class MainActivity : Activity() {
         web = WebView(this)
         setContentView(web)
         val s = web.settings
+        android.webkit.CookieManager.getInstance().setAcceptCookie(true)
+        android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(web, true)
         s.javaScriptEnabled = true
         s.domStorageEnabled = true
         s.mixedContentMode = WebSettings.MIXED_CONTENT_ALWAYS_ALLOW
